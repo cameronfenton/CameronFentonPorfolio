@@ -17,7 +17,9 @@ Laravel portfolio site showcasing GitHub projects. Branch `development` is the w
 
 ## Deploy
 - Prod path: `/var/www/CameronFentonPorfolio`. `deploy.sh` = stash → git pull → chown/chmod → `artisan cache/route/view:clear` → restart nginx. No asset build, no `artisan migrate`, no composer install.
-- To ship: merge/push `development` → `master`, then run `deploy.sh` on the server.
+- **CI auto-deploy:** `.github/workflows/deploy.yml` runs on every push to `master` (plus manual `workflow_dispatch`): checks out the repo, loads `DEPLOY_SSH_KEY` via webfactory/ssh-agent, and pipes `deploy.sh` over SSH (`DEPLOY_HOST`, `DEPLOY_USER` secrets). Concurrency group `production-deploy` prevents overlapping deploys.
+- **Required GitHub secrets:** `DEPLOY_SSH_KEY` (private key whose public half is in the server's `authorized_keys`), `DEPLOY_HOST`, `DEPLOY_USER`. The SSH user needs passwordless `sudo` (deploy.sh runs `chown`/`chmod`/`systemctl` via sudo) and ownership of `/var/www/CameronFentonPorfolio`.
+- To ship: merge/push `development` → `master` — CI deploys automatically once secrets are set. Manual fallback: run `deploy.sh` on the server.
 
 ## Testing
 - `php artisan test` (2 passing tests: Unit + Feature example). `.phpunit.result.cache` is gitignored.
