@@ -152,3 +152,7 @@ body.light-mode .portfolio-button:hover {
     background-color: rgb(220, 230, 240); /* Slightly darker gray */
     color: rgb(0, 51, 102); /* Darker blue text */
 }
+/* Hide Alpine-controlled elements (e.g. x-cloak dropdowns) before Alpine initializes */
+[x-cloak] {
+    display: none !important;
+}

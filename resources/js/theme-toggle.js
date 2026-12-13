@@ -1,23 +1,30 @@
 document.addEventListener('DOMContentLoaded', () => {
     const toggleButton = document.getElementById('theme-toggle');
-    const currentTheme = localStorage.getItem('theme');
+    const storedTheme = localStorage.getItem('theme');
 
-    console.log("Current theme: ", currentTheme);
-    // Apply the stored theme on page load
-    if (currentTheme) {
-        document.documentElement.setAttribute('data-theme', currentTheme);
-        if (currentTheme === 'light') {
-            document.body.classList.add('light-mode');
-        }
-    }
+    // Fall back to the device's preferred color scheme when the user
+    // hasn't manually chosen a theme
+    const prefersLightQuery = window.matchMedia('(prefers-color-scheme: light)');
+    const initialTheme = storedTheme || (prefersLightQuery.matches ? 'light' : 'dark');
 
-    // Toggle theme and update localStorage
-    toggleButton.addEventListener('click', () => {
-        const isLight = document.body.classList.toggle('light-mode');
-        const theme = isLight ? 'light' : 'dark';
-        localStorage.setItem('theme', theme);
-
-        // Apply the `data-theme` attribute for styling
+    const applyTheme = (theme) => {
         document.documentElement.setAttribute('data-theme', theme);
+        document.body.classList.toggle('light-mode', theme === 'light');
+    };
+
+    applyTheme(initialTheme);
+
+    // Toggle theme and persist the explicit choice
+    toggleButton.addEventListener('click', () => {
+        const theme = document.body.classList.contains('light-mode') ? 'dark' : 'light';
+        localStorage.setItem('theme', theme);
+        applyTheme(theme);
+    });
+
+    // Follow OS theme changes while the user hasn't overridden them
+    prefersLightQuery.addEventListener('change', (event) => {
+        if (!localStorage.getItem('theme')) {
+            applyTheme(event.matches ? 'light' : 'dark');
+        }
     });
 });
