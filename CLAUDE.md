@@ -29,3 +29,4 @@ Laravel portfolio site showcasing GitHub projects. Branch `development` is the w
 - Implemented device-preference theme support (was claimed in commit `bab70e6` but missing from code).
 - Added missing `[x-cloak]` CSS to stop mobile hamburger dropdown flash.
 - Removed stray `console.log` from theme-toggle.
+- Reconciled local `master`/`development` with `origin/master` (merged the 4 GitHub PR merge commits, no content changes) and pushed both branches; the `master` push triggers the first CI auto-deploy run — verify it succeeds in the Actions tab (requires `DEPLOY_*` secrets to be set).
