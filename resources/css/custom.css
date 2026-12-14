@@ -1,50 +1,100 @@
-/* Custom theme applied to all pages */
+/* Custom theme applied to all pages — CFTaskTracker design language (teal) */
+
+:root {
+    color-scheme: dark;
+    --ink: #edf8f7;
+    --title-color: #f0f8f7;
+    --muted: #9bb9c2;
+    --body-muted: #a5c0c7;
+    --line: #204354;
+    --surface: #0e2735;
+    --canvas: #081923;
+    --accent: #43d6cb;
+    --accent-strong: #6ee4db;
+    --accent-soft: #123c43;
+    --accent-ink: #06222b;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.27);
+    --subtle-surface: #173543;
+    --nav-bg: rgba(8, 25, 35, 0.82);
+    --glow-a: #12404a;
+    --glow-b: #482c39;
+}
+
+body.light-mode {
+    color-scheme: light;
+    --ink: #18333b;
+    --title-color: #203b42;
+    --muted: #657f85;
+    --body-muted: #71888c;
+    --line: #dce9e6;
+    --surface: #fffefa;
+    --canvas: #f4faf7;
+    --accent: #087c80;
+    --accent-strong: #0a9a9c;
+    --accent-soft: #e0f2ee;
+    --shadow: 0 8px 24px rgba(23, 70, 70, 0.07);
+    --subtle-surface: #eaf4f1;
+    --nav-bg: rgba(244, 250, 247, 0.85);
+    --glow-a: #d9efea;
+    --glow-b: #f3e8e2;
+}
+
+body {
+    font-family: 'DM Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(ellipse at 12% 5%, var(--glow-a) 0, transparent 38%),
+        radial-gradient(ellipse at 92% 94%, var(--glow-b) 0, transparent 35%),
+        var(--canvas);
+    background-attachment: fixed;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    color: var(--title-color);
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+}
 
 /* Typing animation for typewriter effect */
 @keyframes typewriter {
-    from { 
-        width: 0; 
-        white-space: nowrap; 
-    }
-    to { 
-        width: 27ch; 
-        white-space: nowrap; 
-    }
+    from { width: 0; }
+    to { width: 27ch; }
 }
 
 @keyframes blinkTextCursor {
-    from { border-right-color: rgba(255, 0, 0, 0.75); }
+    from { border-right-color: var(--accent); }
     to { border-right-color: transparent; }
 }
 
 .typewriter {
     overflow: hidden;
-    border-right: 0.15em solid rgba(255, 0, 0, 0.75); /* Cursor for dark mode */
+    border-right: 0.12em solid var(--accent); /* Teal cursor */
     white-space: nowrap;
     margin: 0 auto;
-    letter-spacing: 0.1em;
-    font-weight: bold;
-    color: rgb(239, 68, 68); /* Dark mode text color */
-    font-size: 1rem;
+    letter-spacing: 0.06em;
+    font-family: 'Manrope', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+    color: var(--accent);
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
     display: inline-block;
     width: 0;
     animation:
-        typewriter 4s steps(27) 1s 1 normal forwards,
-        blinkTextCursor 0.75s steps(27) infinite normal;
-}
-
-/* Light mode typewriter text */
-body.light-mode .typewriter {
-    border-right: 0.15em solid rgba(0, 102, 204, 0.75); /* Blue cursor */
-    color: rgb(0, 102, 204); /* Blue text for light mode */
+        typewriter 3s steps(27) 0.6s 1 normal forwards,
+        blinkTextCursor 0.75s step-end infinite normal;
 }
 
 /* Typewriter container styling */
 .typewriter-container {
     display: inline-block;
-    background-color: black; /* Default dark mode background */
-    border: 2px solid red; /* Default dark mode border */
-    padding: 0.5rem;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow);
+    padding: 1.5rem 2rem;
     margin-bottom: 2rem;
     width: 90%;
     height: auto;
@@ -55,42 +105,39 @@ body.light-mode .typewriter {
     word-break: break-word;
 }
 
-/* Light mode typewriter container */
-body.light-mode .typewriter-container {
-    background-color: white; /* Light mode background */
-    border: 2px solid rgb(0, 102, 204); /* Light mode border (blue) */
-}
-
-/* Navbar Styles */
+/* Navbar Styles — glassy */
 nav {
-    background-color: rgb(31, 41, 55); /* Dark navbar background */
-    color: rgb(239, 68, 68); /* Default red text */
-    transition: background-color 0.3s ease, color 0.3s ease;
+    background-color: var(--nav-bg);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    transition: background-color 0.3s ease;
 }
 
-/* Navbar links for dark mode */
+/* Navbar links */
 .navbar-text {
-    color: rgb(239, 68, 68); /* Dark mode text color */
+    color: var(--ink);
     transition: color 0.3s ease;
 }
 
 .navbar-text:hover {
-    color: rgb(248, 113, 113); /* Lighter red on hover */
+    color: var(--accent);
 }
 
-/* Light mode navbar */
-body.light-mode nav {
-    background-color: rgb(240, 243, 247); /* Light mode navbar background */
-    color: rgb(0, 102, 204); /* Light mode text color */
+/* Theme toggle button */
+#theme-toggle {
+    background-color: var(--surface);
+    color: var(--accent);
+    border: 1px solid var(--line);
+    border-radius: 9999px;
+    font-weight: 600;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
-/* Light mode navbar links */
-body.light-mode .navbar-text {
-    color: rgb(0, 102, 204); /* Blue links */
-}
-
-body.light-mode .navbar-text:hover {
-    color: rgb(0, 51, 102); /* Darker blue on hover */
+#theme-toggle:hover {
+    background-color: var(--subtle-surface);
+    border-color: var(--accent);
+    color: var(--accent-strong);
 }
 
 /* Portfolio container and layout */
@@ -99,36 +146,36 @@ body.light-mode .navbar-text:hover {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: rgb(17, 24, 39); /* Dark background */
-}
-
-/* Light mode portfolio container */
-body.light-mode .portfolio-container {
-    background-color: rgb(240, 243, 247); /* Light background */
+    background-color: transparent;
 }
 
 .content-wrapper {
     text-align: center;
-    color: white;
+    color: var(--ink);
     padding: 1rem;
     width: 100%;
     max-width: 1024px;
     margin: 0 auto;
 }
 
-/* Light mode text color for content wrapper */
-body.light-mode .content-wrapper {
-    color: rgb(51, 51, 51); /* Dark text for light mode */
+.portfolio-subtitle {
+    color: var(--body-muted);
+    font-size: 1.05rem;
+    max-width: 34rem;
+    margin: -1rem auto 2rem;
 }
 
 /* Buttons in portfolio */
 .portfolio-button {
-    background-color: black;
-    color: rgb(239, 68, 68); /* Button text color */
-    padding: 0.75rem 1.5rem;
-    border-radius: 0.5rem;
-    border: 1px solid rgb(239, 68, 68); /* Red border */
-    transition: background-color 300ms ease, color 300ms ease;
+    display: inline-block;
+    background-color: var(--surface);
+    color: var(--accent);
+    padding: 0.75rem 1.75rem;
+    border-radius: 9999px;
+    border: 1px solid var(--line);
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, transform 300ms ease;
     margin-bottom: 1rem;
 }
 
@@ -137,21 +184,12 @@ body.light-mode .content-wrapper {
 }
 
 .portfolio-button:hover {
-    background-color: rgb(31, 41, 55); /* Darker background on hover */
-    color: white; /* White text on hover */
+    background-color: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-strong);
+    transform: translateY(-1px);
 }
 
-/* Light mode buttons */
-body.light-mode .portfolio-button {
-    background-color: rgb(240, 243, 247); /* Light gray background */
-    color: rgb(0, 102, 204); /* Blue text */
-    border: 1px solid rgb(0, 102, 204); /* Blue border */
-}
-
-body.light-mode .portfolio-button:hover {
-    background-color: rgb(220, 230, 240); /* Slightly darker gray */
-    color: rgb(0, 51, 102); /* Darker blue text */
-}
 /* Hide Alpine-controlled elements (e.g. x-cloak dropdowns) before Alpine initializes */
 [x-cloak] {
     display: none !important;
