@@ -27,11 +27,12 @@ Laravel portfolio site showcasing GitHub projects. Branch `development` is the w
 ## Design language (CFTaskTracker teal)
 - All colors come from CSS custom properties defined once in `resources/css/custom.css` (`:root` = dark, `body.light-mode` = light overrides): `--ink`, `--title-color`, `--muted`, `--body-muted`, `--line`, `--surface`, `--canvas`, `--accent` (#43d6cb dark / #087c80 light), `--accent-strong`, `--accent-soft`, `--shadow`, `--subtle-surface`, `--nav-bg`, `--glow-a/b`.
 - Never hardcode colors or add `body.light-mode .X` override rules — use the tokens; components retheme automatically.
-- Fonts: DM Sans (body) + Manrope (headings), loaded via Google Fonts in both page heads; ambient radial-gradient glow on `body` using `--glow-a/b`.
+- Fonts: DM Sans (body) + Manrope (headings) are **self-hosted** — variable-font latin-subset woff2s in `public/fonts/` (committed to git, same rule as built assets), `@font-face` rules at the top of `custom.css` using absolute `/fonts/...` URLs (cssnano won't rebase them; nginx serves the site at domain root). Both views `preload` the body font; no Google Fonts links remain. Ambient radial-gradient glow on `body` using `--glow-a/b`.
 - `<nav>` has no Tailwind bg class — its glassy background comes from the `nav` rule (`var(--nav-bg)` + blur).
 
 ## Status (2026-12-14)
-- Applied the CFTaskTracker teal redesign: rewrote `custom.css` + `project.css` around the token system (dark navy canvas `#081923`, teal accent, warm glows, light mode `#f4faf7`); added Google Fonts to both views; removed `bg-gray-800` from nav; rebuilt + committed Mix assets; 2/2 tests pass.
+- Applied the CFTaskTracker teal redesign: rewrote `custom.css` + `project.css` around the token system (dark navy canvas `#081923`, teal accent, warm glows, light mode `#f4faf7`); removed `bg-gray-800` from nav; rebuilt + committed Mix assets; 2/2 tests pass.
+- Self-hosted DM Sans + Manrope variable fonts in `public/fonts/` (`@font-face` in `custom.css`), removed all Google Fonts links/preconnects from both views, added a body-font `preload`. Added homepage subtitle (`.portfolio-subtitle`) linking to `github.com/cameronfenton`, styled via accent tokens.
 - NOT yet merged to `master` (that triggers CI auto-deploy) — awaiting go-ahead.
 
 ## Status (2026-12-13)

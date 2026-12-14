@@ -5,9 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cameron Fenton's Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" href="/fonts/dm-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ mix('css/app.css') }}">
     <link rel="stylesheet" href="{{ mix('css/custom.css') }}">
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
@@ -25,6 +23,10 @@
             <div class="typewriter-container">
                 <h1 class="typewriter">Cameron Fenton's Portfolio</h1>
             </div>
+            <p class="portfolio-subtitle">
+                A collection of projects I've built and maintained. Browse my work on
+                <a href="https://github.com/cameronfenton" target="_blank" rel="noopener">GitHub</a>.
+            </p>
             <div class="button-container">
                 <a href="{{ url('projects') }}" class="portfolio-button">View Projects</a>
                 <a href="https://www.linkedin.com/in/cameron-fenton/" class="portfolio-button" target="_blank">LinkedIn
