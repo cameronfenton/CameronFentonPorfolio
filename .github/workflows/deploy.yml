@@ -17,6 +17,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+
+      # Fail the workflow BEFORE touching the server if the lock has known
+      # advisories. composer.json pins config.platform.php to prod's 8.3.37,
+      # so a lock that resolves here installs there too.
+      - name: Security gate (composer audit)
+        run: |
+          if ! composer audit --locked; then
+            echo "::error::composer audit found advisories in composer.lock. Run 'composer update' locally (platform is pinned to PHP 8.3.37) and commit the refreshed lock before deploying."
+            exit 1
+          fi
+
       - name: Install SSH key
         uses: webfactory/ssh-agent@v0.10.0
         with:
