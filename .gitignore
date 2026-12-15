@@ -9,6 +9,9 @@
 /storage/framework/testing
 /storage/framework/views
 /.env
+.env*
+!.env.example
+!.env.docker
 /.idea
 /.vscode
 /*.sqlite
