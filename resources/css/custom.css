@@ -122,6 +122,23 @@ h1, h2, h3, h4, h5, h6 {
     word-break: break-word;
 }
 
+/* Mobile: the nowrap typewriter h1 can't fit 27ch on small screens —
+   let it wrap and drop the typing animation so text is never clipped. */
+@media (max-width: 640px) {
+    .typewriter-container {
+        padding: 1rem 1.25rem;
+        width: 100%;
+    }
+    .typewriter {
+        white-space: normal;
+        width: auto;
+        animation: none;
+        border-right: none;
+        font-size: clamp(1.35rem, 5.5vw, 1.9rem);
+        letter-spacing: 0.03em;
+    }
+}
+
 /* Navbar Styles — glassy */
 nav {
     background-color: var(--nav-bg);
