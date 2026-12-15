@@ -101,6 +101,67 @@
     font-weight: 600;
 }
 
+/* Search: free-text query over name, description, and language (?q=) */
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+    min-width: 220px;
+    max-width: 26rem;
+}
+
+.search-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.search-input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background-color: var(--surface);
+    color: var(--ink);
+    font-size: 0.85rem;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.search-input::placeholder {
+    color: var(--muted);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.search-submit {
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    background-color: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.search-submit:hover {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+}
+
 /* Ledger rows */
 .ledger {
     border-top: 1px solid var(--line);
@@ -486,6 +547,11 @@
     .projects-controls {
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    .search-form {
+        width: 100%;
+        max-width: none;
     }
 
     .ledger-row {

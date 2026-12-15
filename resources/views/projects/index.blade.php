@@ -13,6 +13,7 @@
     <meta property="og:image" content="{{ url('og-image.png') }}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url('projects') }}">
+    <link rel="canonical" href="{{ url('projects') }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Projects — Cameron Fenton">
     <meta name="twitter:description"
@@ -40,6 +41,9 @@
                     @if ($language)
                         written in {{ $language }}
                     @endif
+                    @if ($search !== '')
+                        for “{{ $search }}”
+                    @endif
                 </p>
             </header>
 
@@ -53,6 +57,19 @@
                     @endforeach
                 </div>
 
+                <form action="{{ url('projects') }}" method="GET" class="search-form" role="search">
+                    @if ($sort !== 'updated')
+                        <input type="hidden" name="sort" value="{{ $sort }}">
+                    @endif
+                    @if ($language)
+                        <input type="hidden" name="lang" value="{{ $language }}">
+                    @endif
+                    <label class="search-label" for="project-search">Find a repository</label>
+                    <input class="search-input" id="project-search" type="search" name="q"
+                        value="{{ $search }}" placeholder="Name, description, or language">
+                    <button class="search-submit" type="submit">Search</button>
+                </form>
+
                 <div class="sort-control" role="group" aria-label="Sort projects">
                     @foreach (['updated' => 'Recent activity', 'stars' => 'Most stars', 'name' => 'Name'] as $key => $label)
                         <a href="{{ request()->fullUrlWithQuery(['sort' => $key]) }}"
@@ -64,8 +81,9 @@
 
             @if (count($projects) === 0)
                 <div class="ledger-empty">
-                    <p>No repositories match this filter.</p>
-                    <a href="{{ url('projects') }}" class="chip is-active">Clear filter</a>
+                    <p>No repositories match
+                        {{ $search !== '' ? '“' . $search . '”' : 'this filter' }}{{ $language ? ' in ' . $language : '' }}.</p>
+                    <a href="{{ url('projects') }}" class="chip is-active">Clear all filters</a>
                 </div>
             @else
                 <div class="ledger">

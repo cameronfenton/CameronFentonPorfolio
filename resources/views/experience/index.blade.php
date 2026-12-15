@@ -13,6 +13,7 @@
     <meta property="og:image" content="{{ url('og-image.png') }}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url('experience') }}">
+    <link rel="canonical" href="{{ url('experience') }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Experience — Cameron Fenton">
     <meta name="twitter:description"

@@ -13,6 +13,28 @@
     <meta property="og:image" content="{{ url('og-image.png') }}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url('/') }}">
+    <link rel="canonical" href="{{ url('/') }}">
+    @php
+        $personSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Person',
+            'name' => 'Cameron Fenton',
+            'url' => url('/'),
+            'sameAs' => [
+                'https://github.com/cameronfenton',
+                'https://www.linkedin.com/in/cameron-fenton/',
+            ],
+        ];
+        if ($current) {
+            if (!empty($current['title'])) {
+                $personSchema['jobTitle'] = $current['title'];
+            }
+            if (!empty($current['company'])) {
+                $personSchema['worksFor'] = ['@type' => 'Organization', 'name' => $current['company']];
+            }
+        }
+    @endphp
+    <script type="application/ld+json">{!! json_encode($personSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Cameron Fenton — Software Developer">
     <meta name="twitter:description"

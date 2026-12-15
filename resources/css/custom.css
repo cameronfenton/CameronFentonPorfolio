@@ -394,6 +394,64 @@ body.light-mode .theme-icon-sun {
     text-decoration: underline;
 }
 
+/* Error pages — branded 404, same layout grammar as the hero */
+.error-page {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: clamp(3.5rem, 10vh, 7rem) 1.5rem;
+}
+
+.error-inner {
+    width: 100%;
+    max-width: 56rem;
+    margin: 0 auto;
+}
+
+.error-code {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3.5rem, 10vw, 6rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+}
+
+.error-title {
+    margin-top: 1.25rem;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    letter-spacing: -0.02em;
+    color: var(--title-color);
+}
+
+.error-lead {
+    margin-top: 1rem;
+    max-width: 52ch;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--body-muted);
+}
+
+.error-lead a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.error-lead a:hover {
+    color: var(--accent-strong);
+    text-decoration: underline;
+}
+
+.error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 2.5rem;
+}
+
 /* Hide Alpine-controlled elements (e.g. x-cloak dropdowns) before Alpine initializes */
 [x-cloak] {
     display: none !important;

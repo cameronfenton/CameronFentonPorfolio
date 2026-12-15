@@ -48,6 +48,18 @@ class ProjectController extends Controller
             ))
             : $all;
 
+        // Free-text search over name, description, and language (?q=)
+        $search = trim((string) $request->query('q', ''));
+        if ($search !== '') {
+            $needle = mb_strtolower($search);
+            $projects = array_values(array_filter(
+                $projects,
+                fn ($p) => str_contains(mb_strtolower($p['name'] ?? ''), $needle)
+                    || str_contains(mb_strtolower($p['description'] ?? ''), $needle)
+                    || str_contains(mb_strtolower($p['language'] ?? ''), $needle)
+            ));
+        }
+
         // Sort (default: most recently pushed)
         $sorters = self::sorters();
         $requested = $request->query('sort', 'updated');
@@ -56,6 +68,6 @@ class ProjectController extends Controller
             : 'updated';
         usort($projects, $sorters[$sort]);
 
-        return view('projects.index', compact('projects', 'languages', 'sort', 'language'));
+        return view('projects.index', compact('projects', 'languages', 'sort', 'language', 'search'));
     }
 }
