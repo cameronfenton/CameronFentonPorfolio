@@ -48,6 +48,7 @@ Laravel portfolio site showcasing GitHub projects. Branch `development` is the w
 - Added `.dockerignore` (excludes `.git`, `node_modules`, `vendor`, storage logs/cache, `tests`, etc.) and `.env.docker` template documenting `SESSION_DRIVER=file` for containerized dev (the `.env` on disk already has `file` — dotenv overrides container `-e` vars, so it must be set in `.env` itself).
 - Applied the CFTaskTracker teal redesign: rewrote `custom.css` + `project.css` around the token system (dark navy canvas `#081923`, teal accent, warm glows, light mode `#f4faf7`); removed `bg-gray-800` from nav; rebuilt + committed Mix assets; 2/2 tests pass.
 - Self-hosted DM Sans + Manrope variable fonts in `public/fonts/` (`@font-face` in `custom.css`), removed all Google Fonts links/preconnects from both views, added a body-font `preload`. Added homepage subtitle (`.portfolio-subtitle`) linking to `github.com/cameronfenton`, styled via accent tokens.
+- Rewrote `README.md` (stack, features, getting started, Docker, deploy, and caching notes) and removed dead code: deleted the unused `app/Http/Controllers/ResumeController.php` and its route from `routes/web.php`; 2/2 tests pass.
 - NOT yet merged to `master` (that triggers CI auto-deploy) — awaiting go-ahead.
 
 ## Status (2026-12-13)
