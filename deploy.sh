@@ -2,13 +2,15 @@
 
 echo "Starting deployment..."
 
-# Stash any local changes
-git stash
-
 # Navigate to the project directory
 cd /var/www/CameronFentonPorfolio
 
-# Perform git pull
+# Stash any local changes (must happen inside the repo, after cd)
+git stash
+
+# Track master and perform git pull
+git checkout master
+git pull
 sudo -u $USER git pull
 
 # Ensure correct ownership and permissions
