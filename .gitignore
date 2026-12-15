@@ -19,3 +19,5 @@ yarn-error.log
 /.cache
 
 .phpunit.result.cache
+
+/.config

@@ -5,7 +5,7 @@ Laravel portfolio site showcasing GitHub projects. Branch `development` is the w
 ## Stack
 - **Backend:** Laravel (PHP 8.4 local), `app/Services` pulls GitHub search API data (readme, language breakdown) with caching.
 - **Frontend:** Blade + Alpine.js (loaded from unpkg CDN — not bundled), Laravel Mix 6 (webpack), **Tailwind CSS v2** via `@tailwindcss/postcss7-compat`, Sass/postcss.
-- **Entry points:** `webpack.mix.js` builds `resources/js/{app,theme-toggle}.js` and `resources/css/{app,custom,project}.css` into `public/`, with `.version()` cache busting (`public/mix-manifest.json`). Views reference assets via `{{ mix(...) }}`.
+- **Entry points:** `webpack.mix.js` builds `resources/js/theme-toggle.js` and `resources/css/{app,custom,project}.css` into `public/`, with `.version()` cache busting (`public/mix-manifest.json`). Views reference assets via `{{ mix(...) }}`.
 - **Vite config (`vite.config.js`) exists but is NOT used** — the build pipeline is Mix.
 
 ## Critical rules
@@ -13,7 +13,18 @@ Laravel portfolio site showcasing GitHub projects. Branch `development` is the w
 - **Committed build output:** `public/css/*`, `public/js/*`, and `public/mix-manifest.json` are tracked in git. Always run `npm run production` and commit the rebuilt assets together with source changes — prod's `deploy.sh` only does `git pull` + cache clears, it never runs npm.
 - **Dark/light theme:** driven by `body.light-mode` class + `data-theme` attribute. `resources/js/theme-toggle.js` reads `localStorage.theme`, falls back to `prefers-color-scheme`, and follows OS changes until the user explicitly toggles.
 - **Alpine dropdowns** use `x-cloak`; the `[x-cloak]{display:none!important}` rule lives in `resources/css/custom.css` — don't remove it.
-- **`public/js/app.js` is built but not referenced by any view** (pre-existing). Navbar interactivity is Alpine-on-CDN + `theme-toggle.js`.
+- **`app.js` removed from the build** (was built but never referenced by any view); `resources/js/app.js` + `bootstrap.js` remain on disk but are no longer compiled. Navbar interactivity is Alpine-on-CDN + `theme-toggle.js`. Unused devDeps (`axios`, `sass`, `sass-loader`) dropped from `package.json`.
+
+## Docker dev container
+- **Name:** `cfp-dev`
+- **Image:** `your-laravel-app:latest` (PHP 8.2.27, WD=/var/www, EXPOSE 9000)
+- **Port:** `8085:8000` (host:container) — 8080 was squatted by another app; check `netstat -ano | grep LISTENING` for native host listeners before picking a port
+- **Mount:** `-v "E:\\Projects\\CameronFentonPorfolio:/var/www" -w /var/www`
+- **Env:** `SESSION_DRIVER=file` (must match `.env` — Laravel's dotenv reads `.env` at runtime and can override container env vars)
+- **Command:** `--entrypoint php artisan serve --host=0.0.0.0 --port=8000`
+- **Start:** `docker rm -f cfp-dev && docker run -d --name cfp-dev -v "E:\\Projects\\CameronFentonPorfolio:/var/www" -w /var/www -p 8085:8000 -e SESSION_DRIVER=file --entrypoint php your-laravel-app:latest artisan serve --host=0.0.0.0 --port=8000`
+- **URL:** http://localhost:8085/
+- **Lesson:** Windows allows native processes (e.g. Basalt on 8080) to LISTEN on the same port Docker tries to map — always enumerate host listeners with `netstat -ano | grep :PORT | grep LISTENING` before choosing a container port.
 
 ## Deploy
 - Prod path: `/var/www/CameronFentonPorfolio`. `deploy.sh` = stash → git pull → chown/chmod → `artisan cache/route/view:clear` → restart nginx. No asset build, no `artisan migrate`, no composer install.
@@ -31,6 +42,8 @@ Laravel portfolio site showcasing GitHub projects. Branch `development` is the w
 - `<nav>` has no Tailwind bg class — its glassy background comes from the `nav` rule (`var(--nav-bg)` + blur).
 
 ## Status (2026-12-14)
+- Fixed mobile overflow of the homepage typewriter heading: added a `@media (max-width: 640px)` block in `resources/css/custom.css` (`.typewriter` wraps instead of `nowrap` + `width: 0`→`27ch` animation, smaller padding/font); rebuilt + committed Mix assets.
+- Added `.dockerignore` (excludes `.git`, `node_modules`, `vendor`, storage logs/cache, `tests`, etc.) and `.env.docker` template documenting `SESSION_DRIVER=file` for containerized dev (the `.env` on disk already has `file` — dotenv overrides container `-e` vars, so it must be set in `.env` itself).
 - Applied the CFTaskTracker teal redesign: rewrote `custom.css` + `project.css` around the token system (dark navy canvas `#081923`, teal accent, warm glows, light mode `#f4faf7`); removed `bg-gray-800` from nav; rebuilt + committed Mix assets; 2/2 tests pass.
 - Self-hosted DM Sans + Manrope variable fonts in `public/fonts/` (`@font-face` in `custom.css`), removed all Google Fonts links/preconnects from both views, added a body-font `preload`. Added homepage subtitle (`.portfolio-subtitle`) linking to `github.com/cameronfenton`, styled via accent tokens.
 - NOT yet merged to `master` (that triggers CI auto-deploy) — awaiting go-ahead.
