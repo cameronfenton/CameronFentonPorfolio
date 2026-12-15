@@ -34,8 +34,8 @@
         <div class="hero-inner">
             <h1 class="hero-name">Cameron Fenton</h1>
             <p class="hero-lead">
-                I build web systems that stay simple under pressure — typed interfaces, honest tests,
-                and deploys that don't need babysitting. Everything I maintain is public on
+                I build web systems end to end — typed interfaces, meaningful tests, and
+                automated deployments. Everything I maintain is public on
                 <a href="https://github.com/cameronfenton" target="_blank" rel="noopener">GitHub</a>.
             </p>
 
