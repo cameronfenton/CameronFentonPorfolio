@@ -33,6 +33,20 @@
     <main class="hero">
         <div class="hero-inner">
             <h1 class="hero-name">Cameron Fenton</h1>
+
+            @if ($current)
+                <p class="hero-role">
+                    <span class="hero-role-dot" aria-hidden="true"></span>
+                    @if (!empty($current['title']) && !empty($current['company']))
+                        {{ $current['title'] }} at {{ $current['company'] }}
+                    @elseif (!empty($current['title']))
+                        {{ $current['title'] }}
+                    @else
+                        {{ $current['company'] }}
+                    @endif
+                </p>
+            @endif
+
             <p class="hero-lead">
                 I build web systems end to end — typed interfaces, meaningful tests, and
                 automated deployments. Everything I maintain is public on
@@ -53,6 +67,12 @@
                         <div class="hero-stat">
                             <dt>Most used language</dt>
                             <dd>{{ $stats['top_language'] }}</dd>
+                        </div>
+                    @endif
+                    @if (!empty($years))
+                        <div class="hero-stat">
+                            <dt>Years of experience</dt>
+                            <dd>{{ $years }}+</dd>
                         </div>
                     @endif
                 </dl>

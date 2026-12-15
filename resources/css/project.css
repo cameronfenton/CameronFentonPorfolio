@@ -503,3 +503,82 @@
         text-align: center;
     }
 }
+
+/* Experience timeline (data/experience.json via `php artisan experience:sync`) */
+.exp-list {
+    border-top: 1px solid var(--line);
+}
+
+.exp-row {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem 0.25rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.exp-period {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    padding-top: 0.2rem;
+}
+
+.exp-title {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--title-color);
+}
+
+.exp-company {
+    margin-top: 0.15rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.exp-location {
+    margin-top: 0.1rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.exp-body {
+    margin-top: 0.75rem;
+    max-width: 70ch;
+}
+
+.exp-body p {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--body-muted);
+}
+
+.exp-body p + p {
+    margin-top: 0.6rem;
+}
+
+.exp-source {
+    margin-top: 1.75rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.exp-source a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.exp-source a:hover {
+    color: var(--accent-strong);
+    text-decoration: underline;
+}
+
+/* Mobile: period stacks above the role */
+@media (max-width: 640px) {
+    .exp-row {
+        grid-template-columns: 1fr;
+        gap: 0.4rem;
+    }
+}
