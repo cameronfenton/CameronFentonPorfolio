@@ -30,3 +30,15 @@ jobs:
           mkdir -p ~/.ssh
           ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts
           ssh "$DEPLOY_USER@$DEPLOY_HOST" 'bash -s' < deploy.sh
+
+      - name: Post-deploy smoke test
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          # Hits nginx on the server itself (the public domain isn't known to CI) and
+          # checks for a marker only present in the current build: the homepage
+          # subtitle linking to github.com/cameronfenton. Old builds lack it, so a
+          # stale deploy (or a broken nginx) fails the step loudly.
+          ssh "$DEPLOY_USER@$DEPLOY_HOST" \
+            'curl -fsSL http://127.0.0.1/ | grep -q "github.com/cameronfenton" && echo "Smoke test passed: homepage served with current build marker"'

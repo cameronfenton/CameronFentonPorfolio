@@ -28,7 +28,7 @@ Laravel portfolio site showcasing GitHub projects. Branch `development` is the w
 
 ## Deploy
 - Prod path: `/var/www/CameronFentonPorfolio`. `deploy.sh` = stash → git pull → chown/chmod → `artisan cache/route/view:clear` → restart nginx. No asset build, no `artisan migrate`, no composer install.
-- **CI auto-deploy:** `.github/workflows/deploy.yml` runs on every push to `master` (plus manual `workflow_dispatch`): checks out the repo, loads `DEPLOY_SSH_KEY` via webfactory/ssh-agent, and pipes `deploy.sh` over SSH (`DEPLOY_HOST`, `DEPLOY_USER` secrets). Concurrency group `production-deploy` prevents overlapping deploys.
+- **CI auto-deploy:** `.github/workflows/deploy.yml` runs on every push to `master` (plus manual `workflow_dispatch`): checks out the repo, loads `DEPLOY_SSH_KEY` via webfactory/ssh-agent, pipes `deploy.sh` over SSH (`DEPLOY_HOST`, `DEPLOY_USER` secrets), then runs a **post-deploy smoke test** that curls `http://127.0.0.1/` on the server and greps for the current-build marker `github.com/cameronfenton` (homepage subtitle link — absent in old builds), so a stale deploy or broken nginx fails the workflow loudly. Concurrency group `production-deploy` prevents overlapping deploys.
 - **Required GitHub secrets:** `DEPLOY_SSH_KEY` (private key whose public half is in the server's `authorized_keys`), `DEPLOY_HOST`, `DEPLOY_USER`. The SSH user needs passwordless `sudo` (deploy.sh runs `chown`/`chmod`/`systemctl` via sudo) and ownership of `/var/www/CameronFentonPorfolio`.
 - To ship: merge/push `development` → `master` — CI deploys automatically once secrets are set. Manual fallback: run `deploy.sh` on the server.
 
@@ -43,6 +43,7 @@ Laravel portfolio site showcasing GitHub projects. Branch `development` is the w
 - `<nav>` has no Tailwind bg class — its glassy background comes from the `nav` rule (`var(--nav-bg)` + blur).
 
 ## Status (2026-12-14)
+- Added a **post-deploy smoke test** step to `.github/workflows/deploy.yml`: after `deploy.sh`, CI SSHes to the server, curls `http://127.0.0.1/`, and greps for `github.com/cameronfenton` — fails loudly on a stale deploy or broken nginx. YAML validated. CI deploy itself is still blocked on the unset `DEPLOY_*` secrets; setting them via `gh` CLI is blocked by an expired gh token (needs `gh auth login`).
 - Applied the liquid-glass restyle: glass tokens in `custom.css` (dark + light), component restyle across `custom.css`/`project.css` (typewriter container, portfolio buttons, theme toggle, project cards, project-link pills, modal, close button, language chips), reduced-motion guard on the typewriter animation, `.env.docker` now documents the `CACHE_STORE=file` gotcha (Laravel 11 reads `CACHE_STORE`, not `CACHE_DRIVER`); rebuilt + committed Mix assets; 2/2 tests pass.
 - Fixed mobile overflow of the homepage typewriter heading: added a `@media (max-width: 640px)` block in `resources/css/custom.css` (`.typewriter` wraps instead of `nowrap` + `width: 0`→`27ch` animation, smaller padding/font); rebuilt + committed Mix assets.
 - Added `.dockerignore` (excludes `.git`, `node_modules`, `vendor`, storage logs/cache, `tests`, etc.) and `.env.docker` template documenting `SESSION_DRIVER=file` for containerized dev (the `.env` on disk already has `file` — dotenv overrides container `-e` vars, so it must be set in `.env` itself).
