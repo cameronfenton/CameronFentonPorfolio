@@ -22,6 +22,13 @@ sudo chown -R www-data:deploy /var/www/CameronFentonPorfolio/bootstrap/cache
 sudo chmod -R 775 /var/www/CameronFentonPorfolio/storage
 sudo chmod -R 775 /var/www/CameronFentonPorfolio/bootstrap/cache
 
+# Sync vendor/ with the committed composer.lock (vendor is gitignored, so this
+# is the only way dependency updates ever reach prod). --no-dev keeps test/
+# lint tooling out of production.
+if [ -f composer.lock ] && command -v composer >/dev/null 2>&1; then
+    composer install --no-dev --optimize-autoloader --prefer-dist --no-interaction
+fi
+
 # Clear Laravel caches
 php artisan cache:clear
 php artisan config:clear
