@@ -49,7 +49,7 @@ Laravel portfolio site showcasing GitHub projects. Branch `development` is the w
 - Applied the CFTaskTracker teal redesign: rewrote `custom.css` + `project.css` around the token system (dark navy canvas `#081923`, teal accent, warm glows, light mode `#f4faf7`); removed `bg-gray-800` from nav; rebuilt + committed Mix assets; 2/2 tests pass.
 - Self-hosted DM Sans + Manrope variable fonts in `public/fonts/` (`@font-face` in `custom.css`), removed all Google Fonts links/preconnects from both views, added a body-font `preload`. Added homepage subtitle (`.portfolio-subtitle`) linking to `github.com/cameronfenton`, styled via accent tokens.
 - Rewrote `README.md` (stack, features, getting started, Docker, deploy, and caching notes) and removed dead code: deleted the unused `app/Http/Controllers/ResumeController.php` and its route from `routes/web.php`; 2/2 tests pass.
-- NOT yet merged to `master` (that triggers CI auto-deploy) — awaiting go-ahead.
+- Merged `development` → `master` and pushed (`cdae19c`); CI auto-deploy triggered but FAILED: the workflow's SSH step got an empty `ssh-private-key` because the `DEPLOY_SSH_KEY` secret is not set in GitHub repo settings (two previous `master` runs failed identically — pre-existing gap, not caused by this merge). Prod still serves old code until a deploy succeeds. Fix: set `DEPLOY_SSH_KEY`/`DEPLOY_HOST`/`DEPLOY_USER` secrets (Settings → Secrets and variables → Actions), re-run the workflow (Actions tab → re-run, or `workflow_dispatch`), or fall back to running `deploy.sh` manually on the server.
 
 ## Status (2026-12-13)
 - Fixed Tailwind purge (v2 `purge` key) — `app.css` 3 MB → 5.5 KB; rebuilt all assets.
