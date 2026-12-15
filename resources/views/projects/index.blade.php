@@ -5,6 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cameron Fenton's Projects</title>
+    <meta name="description" content="Browse projects by Cameron Fenton — languages, READMEs, and more from GitHub.">
+    <meta property="og:title" content="Cameron Fenton's Projects">
+    <meta property="og:description" content="Browse projects by Cameron Fenton — languages, READMEs, and more from GitHub.">
+    <meta property="og:image" content="{{ url('og-image.png') }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ url('projects') }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cameron Fenton's Projects">
+    <meta name="twitter:description" content="Browse projects by Cameron Fenton — languages, READMEs, and more from GitHub.">
+    <meta name="twitter:image" content="{{ url('og-image.png') }}">
     <link rel="preload" href="/fonts/dm-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ mix('css/app.css') }}">
     <link rel="stylesheet" href="{{ mix('css/custom.css') }}">
