@@ -14,6 +14,7 @@ class GitHubService
     protected $token;
     protected const CACHE_TTL = 3600; // Cache for 1 hour
     protected const CACHE_KEY = 'github.projects';
+    protected const STATS_CACHE_KEY = 'github.profile.stats';
 
     public function __construct()
     {
@@ -22,6 +23,42 @@ class GitHubService
         ]);
         $this->username = config('services.github.username');
         $this->token = config('services.github.token');
+    }
+
+    /**
+     * Lightweight profile stats for the homepage hero: public repo count,
+     * total stars, and the most common primary language. Backed by a single
+     * cached search-API call — no per-repo requests.
+     */
+    public function getStats(): array
+    {
+        $defaults = ['repos' => null, 'stars' => null, 'top_language' => null];
+
+        try {
+            return Cache::remember(self::STATS_CACHE_KEY, self::CACHE_TTL, function () {
+                $items = $this->fetchFromGitHub();
+
+                $stars = 0;
+                $languages = [];
+                foreach ($items as $item) {
+                    $stars += (int) ($item['stargazers_count'] ?? 0);
+                    if (!empty($item['language'])) {
+                        $languages[$item['language']] = ($languages[$item['language']] ?? 0) + 1;
+                    }
+                }
+                arsort($languages);
+
+                return [
+                    'repos' => count($items),
+                    'stars' => $stars,
+                    'top_language' => array_key_first($languages),
+                ];
+            });
+        } catch (\Exception $e) {
+            Log::error('GitHub stats request failed: ' . $e->getMessage());
+
+            return Cache::get(self::STATS_CACHE_KEY, $defaults);
+        }
     }
 
     public function getProjects()

@@ -4,16 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cameron Fenton's Projects</title>
-    <meta name="description" content="Browse projects by Cameron Fenton — languages, READMEs, and more from GitHub.">
-    <meta property="og:title" content="Cameron Fenton's Projects">
-    <meta property="og:description" content="Browse projects by Cameron Fenton — languages, READMEs, and more from GitHub.">
+    <title>Projects — Cameron Fenton</title>
+    <meta name="description"
+        content="Every public repository by Cameron Fenton — languages, stars, recent activity, and READMEs, straight from GitHub.">
+    <meta property="og:title" content="Projects — Cameron Fenton">
+    <meta property="og:description"
+        content="Every public repository by Cameron Fenton — languages, stars, recent activity, and READMEs, straight from GitHub.">
     <meta property="og:image" content="{{ url('og-image.png') }}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url('projects') }}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Cameron Fenton's Projects">
-    <meta name="twitter:description" content="Browse projects by Cameron Fenton — languages, READMEs, and more from GitHub.">
+    <meta name="twitter:title" content="Projects — Cameron Fenton">
+    <meta name="twitter:description"
+        content="Every public repository by Cameron Fenton — languages, stars, recent activity, and READMEs, straight from GitHub.">
     <meta name="twitter:image" content="{{ url('og-image.png') }}">
     <link rel="preload" href="/fonts/dm-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ mix('css/app.css') }}">
@@ -28,76 +31,143 @@
 
     <x-theme-toggle-button />
 
-    <div class="projects-body">
+    <main class="projects-page">
         <div class="projects-container">
-            <h1 class="projects-title">My Projects</h1>
+            <header class="projects-header">
+                <h1 class="projects-title">Projects</h1>
+                <p class="projects-count">
+                    {{ count($projects) }} {{ Str::plural('repository', count($projects)) }}
+                    @if ($language)
+                        written in {{ $language }}
+                    @endif
+                </p>
+            </header>
 
-            <div class="projects-grid">
-                @foreach ($projects as $project)
-                    <div class="project-card" x-data="{ showModal: false }">
-                        <h2 class="project-title">{{ $project['name'] }}</h2>
-                        <p class="project-description">{{ $project['description'] }}</p>
-                        <div class="project-footer">
-                            <div class="project-buttons">
-                                <button @click="showModal = true" class="project-link">
-                                    More Info
-                                </button>
-                                <a href="{{ $project['html_url'] }}" class="project-link" target="_blank">
-                                    View on GitHub
-                                </a>
-                            </div>
-                            <span class="project-language">
-                                {{ $project['language'] ?? 'N/A' }}
-                            </span>
-                        </div>
+            <div class="projects-controls">
+                <div class="filter-chips" role="group" aria-label="Filter by language">
+                    <a href="{{ request()->fullUrlWithQuery(['lang' => null]) }}"
+                        class="chip {{ !$language ? 'is-active' : '' }}">All</a>
+                    @foreach ($languages as $lang)
+                        <a href="{{ request()->fullUrlWithQuery(['lang' => $lang]) }}"
+                            class="chip {{ strcasecmp($language ?? '', $lang) === 0 ? 'is-active' : '' }}">{{ $lang }}</a>
+                    @endforeach
+                </div>
 
-                        <!-- Modal -->
-                        <div class="modal-backdrop" x-show="showModal" x-transition:enter="transition ease-out duration-300"
-                            x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
-                            x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100"
-                            x-transition:leave-end="opacity-0" @click.self="showModal = false">
-                            <div class="modal-content" @click.stop>
-                                <button @click="showModal = false" class="modal-close">&times;</button>
-                                <div class="modal-header">
-                                    <h2 class="project-title">{{ $project['name'] }}</h2>
-                                </div>
-                                <div class="project-description">
-                                    <a href="{{ $project['html_url'] }}" target="_blank">
-                                        View on GitHub
-                                    </a>
-                                    <h3><strong>Description</strong></h3>
-                                    <p>{{ $project['description'] }}</p>
-
-                                    <h3><strong>Language Breakdown</strong></h3>
-                                    <div class="language-stats">
-                                        @if (!empty($project['languages']))
-                                            <div class="language-bars">
-                                                @foreach ($project['languages'] as $language => $bytes)
-                                                    <div class="language-bar">
-                                                        <span class="language-name">{{ $language }}</span>
-                                                        <span class="language-percentage">
-                                                            {{ round(($bytes / array_sum($project['languages'])) * 100, 1) }}%
-                                                        </span>
-                                                    </div>
-                                                @endforeach
-                                            </div>
-                                        @else
-                                            No language statistics available.
-                                        @endif
-                                    </div>
-
-                                    <h3><strong>README</strong></h3>
-                                    <div class="project-readme">
-                                        {!! $project['readme'] !!}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                @endforeach
+                <div class="sort-control" role="group" aria-label="Sort projects">
+                    @foreach (['updated' => 'Recent activity', 'stars' => 'Most stars', 'name' => 'Name'] as $key => $label)
+                        <a href="{{ request()->fullUrlWithQuery(['sort' => $key]) }}"
+                            class="sort-option {{ $sort === $key ? 'is-active' : '' }}"
+                            @if ($sort === $key) aria-current="true" @endif>{{ $label }}</a>
+                    @endforeach
+                </div>
             </div>
+
+            @if (count($projects) === 0)
+                <div class="ledger-empty">
+                    <p>No repositories match this filter.</p>
+                    <a href="{{ url('projects') }}" class="chip is-active">Clear filter</a>
+                </div>
+            @else
+                <div class="ledger">
+                    @foreach ($projects as $project)
+                        <article class="ledger-row" x-data="{ showModal: false }">
+                            <div class="ledger-main">
+                                <div class="ledger-head">
+                                    <h2 class="ledger-name">
+                                        <a href="{{ $project['html_url'] }}" target="_blank"
+                                            rel="noopener">{{ $project['name'] }}</a>
+                                    </h2>
+                                    @if (!empty($project['language']))
+                                        <span class="ledger-lang">
+                                            <span class="language-dot" aria-hidden="true"></span>{{ $project['language'] }}
+                                        </span>
+                                    @endif
+                                </div>
+
+                                @if (!empty($project['description']))
+                                    <p class="ledger-desc">{{ $project['description'] }}</p>
+                                @endif
+
+                                <div class="ledger-meta">
+                                    <span class="ledger-stars">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <polygon
+                                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                                        </svg>
+                                        {{ number_format($project['stargazers_count'] ?? 0) }}
+                                    </span>
+                                    @if (!empty($project['pushed_at']))
+                                        <span class="ledger-pushed">
+                                            Pushed {{ \Illuminate\Support\Carbon::parse($project['pushed_at'])->diffForHumans() }}
+                                        </span>
+                                    @endif
+                                </div>
+                            </div>
+
+                            <div class="ledger-actions">
+                                <button type="button" @click="showModal = true" class="ledger-details"
+                                    :aria-expanded="showModal">Details</button>
+                                <a href="{{ $project['html_url'] }}" target="_blank" rel="noopener"
+                                    class="ledger-gh">GitHub</a>
+                            </div>
+
+                            <!-- Modal -->
+                            <div class="modal-backdrop" x-show="showModal" x-cloak
+                                x-transition:enter="transition ease-out duration-200"
+                                x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+                                x-transition:leave="transition ease-in duration-150"
+                                x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+                                @click.self="showModal = false" role="dialog" aria-modal="true"
+                                aria-label="{{ $project['name'] }} details">
+                                <div class="modal-content" @click.stop @keydown.escape.window="showModal = false">
+                                    <button type="button" @click="showModal = false" class="modal-close"
+                                        aria-label="Close">&times;</button>
+
+                                    <div class="modal-header">
+                                        <h2 class="modal-title">{{ $project['name'] }}</h2>
+                                        <a href="{{ $project['html_url'] }}" target="_blank" rel="noopener"
+                                            class="modal-gh-link">View on GitHub</a>
+                                    </div>
+
+                                    @if (!empty($project['description']))
+                                        <p class="modal-description">{{ $project['description'] }}</p>
+                                    @endif
+
+                                    <h3 class="modal-section-title">Language breakdown</h3>
+                                    @if (!empty($project['languages']))
+                                        @php $totalBytes = max(array_sum($project['languages']), 1); @endphp
+                                        <div class="language-bars">
+                                            @foreach ($project['languages'] as $language => $bytes)
+                                                @php $pct = round($bytes / $totalBytes * 100, 1); @endphp
+                                                <div class="language-bar">
+                                                    <span class="language-fill" style="width: {{ $pct }}%"
+                                                        aria-hidden="true"></span>
+                                                    <span class="language-name">{{ $language }}</span>
+                                                    <span class="language-percentage">{{ $pct }}%</span>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    @else
+                                        <p class="modal-muted">No language statistics available.</p>
+                                    @endif
+
+                                    @if (!empty($project['readme']))
+                                        <h3 class="modal-section-title">README</h3>
+                                        <div class="project-readme">
+                                            {!! $project['readme'] !!}
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            @endif
         </div>
-    </div>
+    </main>
+
+    <x-footer />
 </body>
 
 </html>

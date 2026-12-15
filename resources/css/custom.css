@@ -35,7 +35,7 @@
     --nav-bg: rgba(8, 25, 35, 0.82);
     --glow-a: #12404a;
     --glow-b: #482c39;
-    /* Liquid glass */
+    /* Liquid glass — reserved for the nav and the project modal */
     --glass-bg: rgba(16, 42, 56, 0.55);
     --glass-border: rgba(110, 228, 219, 0.18);
     --glass-sheen: linear-gradient(155deg, rgba(237, 248, 247, 0.10) 0%, rgba(237, 248, 247, 0.02) 32%, transparent 55%);
@@ -74,6 +74,9 @@ body {
         radial-gradient(ellipse at 92% 94%, var(--glow-b) 0, transparent 42%),
         var(--canvas);
     background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -86,83 +89,15 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--accent-ink);
 }
 
-/* Typing animation for typewriter effect */
-@keyframes typewriter {
-    from { width: 0; }
-    to { width: 27ch; }
+/* Visible keyboard focus everywhere */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
-@keyframes blinkTextCursor {
-    from { border-right-color: var(--accent); }
-    to { border-right-color: transparent; }
-}
-
-.typewriter {
-    overflow: hidden;
-    border-right: 0.12em solid var(--accent); /* Teal cursor */
-    white-space: nowrap;
-    margin: 0 auto;
-    letter-spacing: 0.06em;
-    font-family: 'Manrope', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
-    font-weight: 700;
-    color: var(--accent);
-    font-size: clamp(1.5rem, 4vw, 2.5rem);
-    display: inline-block;
-    width: 0;
-    animation:
-        typewriter 3s steps(27) 0.6s 1 normal forwards,
-        blinkTextCursor 0.75s step-end infinite normal;
-}
-
-/* Typewriter container styling — full liquid glass panel */
-.typewriter-container {
-    display: inline-block;
-    background-color: var(--glass-bg);
-    background-image: var(--glass-sheen);
-    -webkit-backdrop-filter: blur(var(--glass-blur));
-    backdrop-filter: blur(var(--glass-blur));
-    border: 1px solid var(--glass-border);
-    border-radius: 1.25rem;
-    box-shadow: var(--shadow);
-    padding: 1.5rem 2rem;
-    margin-bottom: 2rem;
-    width: 90%;
-    height: auto;
-    min-height: 4rem;
-    overflow: hidden;
-    max-width: calc(100% - 2rem);
-    white-space: normal;
-    word-break: break-word;
-}
-
-/* Mobile: the nowrap typewriter h1 can't fit 27ch on small screens —
-   let it wrap and drop the typing animation so text is never clipped. */
-@media (max-width: 640px) {
-    .typewriter-container {
-        padding: 1rem 1.25rem;
-        width: 100%;
-    }
-    .typewriter {
-        white-space: normal;
-        width: auto;
-        animation: none;
-        border-right: none;
-        font-size: clamp(1.35rem, 5.5vw, 1.9rem);
-        letter-spacing: 0.03em;
-    }
-}
-
-/* Respect reduced-motion: show the full heading instead of typing it out. */
-@media (prefers-reduced-motion: reduce) {
-    .typewriter {
-        animation: none;
-        width: auto;
-        border-right: none;
-    }
-}
-
-/* Navbar Styles — glassy */
+/* Navbar — the one place glass stays (sticky feel over scrolling content) */
 nav {
+    position: relative;
     background-color: var(--nav-bg);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
@@ -170,7 +105,6 @@ nav {
     transition: background-color 0.3s ease;
 }
 
-/* Navbar links */
 .navbar-text {
     color: var(--ink);
     transition: color 0.3s ease;
@@ -180,88 +114,259 @@ nav {
     color: var(--accent);
 }
 
-/* Theme toggle button — lighter glass (half blur keeps the pill crisp) */
-#theme-toggle {
-    background-color: var(--glass-bg);
-    background-image: var(--glass-sheen);
-    -webkit-backdrop-filter: blur(calc(var(--glass-blur) / 2));
-    backdrop-filter: blur(calc(var(--glass-blur) / 2));
+/* Mobile dropdown panel */
+.navbar-dropdown {
+    background-color: var(--nav-bg);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 0.5rem 0;
+}
+
+.navbar-dropdown a:hover {
+    background-color: var(--subtle-surface);
+}
+
+/* Brand: monogram chip + wordmark */
+.nav-brand {
+    gap: 0.6rem;
+    text-decoration: none;
+}
+
+.nav-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 8px;
+    background-color: var(--accent-soft);
     color: var(--accent);
-    border: 1px solid var(--glass-border);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+    border: 1px solid var(--line);
+}
+
+.nav-name {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+}
+
+/* Theme toggle — flat circular icon button; icon swaps with the theme */
+#theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
     border-radius: 9999px;
-    font-weight: 600;
-    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
 }
 
 #theme-toggle:hover {
-    background-color: var(--subtle-surface);
     border-color: var(--accent);
-    color: var(--accent-strong);
+    color: var(--accent);
+    transform: translateY(-1px);
 }
 
-/* Portfolio container and layout */
-.portfolio-container {
-    min-height: 100vh;
+.theme-icon {
+    grid-area: 1 / 1;
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+.theme-icon-sun {
+    display: none;
+}
+
+body.light-mode .theme-icon-moon {
+    display: none;
+}
+
+body.light-mode .theme-icon-sun {
+    display: block;
+}
+
+/* Hero (homepage) — left-aligned, one orchestrated entrance */
+.hero {
+    flex: 1;
     display: flex;
     align-items: center;
-    justify-content: center;
-    background-color: transparent;
+    padding: clamp(3.5rem, 10vh, 7rem) 1.5rem;
 }
 
-.content-wrapper {
-    text-align: center;
-    color: var(--ink);
-    padding: 1rem;
+.hero-inner {
     width: 100%;
-    max-width: 1024px;
+    max-width: 56rem;
     margin: 0 auto;
 }
 
-.portfolio-subtitle {
-    color: var(--body-muted);
-    font-size: 1.05rem;
-    max-width: 34rem;
-    margin: -1rem auto 2rem;
+.hero-name {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.6rem, 7vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--title-color);
 }
 
-.portfolio-subtitle a {
+.hero-lead {
+    margin-top: 1.5rem;
+    max-width: 58ch;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--body-muted);
+}
+
+.hero-lead a {
     color: var(--accent);
     font-weight: 600;
     text-decoration: none;
-    transition: color 0.3s ease;
 }
 
-.portfolio-subtitle a:hover {
+.hero-lead a:hover {
     color: var(--accent-strong);
     text-decoration: underline;
 }
 
-/* Buttons in portfolio — lighter glass (half blur keeps the pill crisp) */
-.portfolio-button {
-    display: inline-block;
-    background-color: var(--glass-bg);
-    background-image: var(--glass-sheen);
-    -webkit-backdrop-filter: blur(calc(var(--glass-blur) / 2));
-    backdrop-filter: blur(calc(var(--glass-blur) / 2));
-    color: var(--accent);
-    padding: 0.75rem 1.75rem;
-    border-radius: 9999px;
-    border: 1px solid var(--glass-border);
+/* Typographic stats strip */
+.hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2.5rem;
+    margin-top: 2.5rem;
+}
+
+.hero-stat dt {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+}
+
+.hero-stat dd {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 1.6rem;
+    letter-spacing: -0.02em;
+    color: var(--title-color);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 2.75rem;
+}
+
+/* Buttons — flat, token-driven */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 1.6rem;
+    border-radius: 10px;
+    border: 1px solid transparent;
     font-weight: 600;
-    box-shadow: var(--shadow);
-    transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, transform 300ms ease;
-    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
 
-.portfolio-button:last-child {
-    margin-bottom: 0;
-}
-
-.portfolio-button:hover {
-    background-color: var(--accent-soft);
-    border-color: var(--accent);
-    color: var(--accent-strong);
+.btn:hover {
     transform: translateY(-1px);
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-strong);
+}
+
+.btn-ghost {
+    background-color: transparent;
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+.btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Hero entrance — the single motion moment on the site */
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-name {
+    animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-lead {
+    animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.hero-stats {
+    animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.hero-actions {
+    animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-name,
+    .hero-lead,
+    .hero-stats,
+    .hero-actions {
+        animation: none;
+    }
+}
+
+/* Footer */
+.site-footer {
+    border-top: 1px solid var(--line);
+    padding: 1.75rem 1.5rem;
+}
+
+.site-footer-inner {
+    max-width: 56rem;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.site-footer a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.site-footer a:hover {
+    color: var(--accent-strong);
+    text-decoration: underline;
 }
 
 /* Hide Alpine-controlled elements (e.g. x-cloak dropdowns) before Alpine initializes */
